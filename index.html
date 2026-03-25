@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Coloring CSP AI Demo</title>
+    <meta name="description"
+        content="An interactive web app demonstrating the Room Coloring Problem using Constraint Satisfaction Problem (CSP) principles.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app" class="app-container">
+        <header class="app-header">
+            <h1>Room Coloring CSP</h1>
+            <p>Design a house layout and watch the AI solve the room coloring problem using backtracking!</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar glass-panel">
+                <section class="setup-section" id="room-setup">
+                    <h2>1. Room Setup</h2>
+                    <div class="input-group">
+                        <input type="text" id="room-name-input" placeholder="e.g., Bedroom, Kitchen">
+                        <button id="add-room-btn" class="btn btn-primary">Add Room</button>
+                    </div>
+                    <ul id="room-list" class="item-list"></ul>
+                </section>
+
+                <section class="setup-section" id="color-setup">
+                    <h2>2. Colors (Domain)</h2>
+                    <div class="input-group">
+                        <input type="color" id="color-picker-input" value="#ef4444">
+                        <input type="text" id="color-name-input" placeholder="Color Name">
+                        <button id="add-color-btn" class="btn btn-primary">Add</button>
+                    </div>
+                    <div id="color-list" class="color-chips"></div>
+                </section>
+
+                <section class="setup-section" id="adjacency-setup">
+                    <h2>3. Adjacencies (Constraints)</h2>
+                    <p class="section-desc">Select two rooms to connect them.</p>
+                    <div class="input-group">
+                        <select id="adj-room1"></select>
+                        <select id="adj-room2"></select>
+                        <button id="add-adj-btn" class="btn btn-primary">Connect</button>
+                    </div>
+                    <ul id="adj-list" class="item-list"></ul>
+                </section>
+
+                <section class="setup-section" id="custom-constraint-setup">
+                    <h2>4. Custom Constraints</h2>
+                    <p class="section-desc">Force or restrict a specific room's color.</p>
+                    <div class="input-group" style="flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; gap: 0.5rem; width: 100%;">
+                            <select id="cc-room" style="flex: 2;"></select>
+                            <select id="cc-type" style="flex: 1;">
+                                <option value="REQUIRE">Must Be</option>
+                                <option value="EXCLUDE">Must Not Be</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; width: 100%;">
+                            <select id="cc-color" style="flex: 2;"></select>
+                            <button id="add-cc-btn" class="btn btn-primary" style="flex: 1;">Add</button>
+                        </div>
+                    </div>
+                    <ul id="cc-list" class="item-list"></ul>
+                </section>
+
+                <section class="setup-section action-section">
+                    <button id="solve-btn" class="btn btn-success btn-large">Solve Coloring</button>
+                    <button id="reset-btn" class="btn btn-danger btn-large">Reset All</button>
+                </section>
+            </aside>
+
+            <main class="visualization-area glass-panel">
+                <div class="graph-container" id="graph-container">
+                    <!-- Graph nodes and edges will be rendered here -->
+                </div>
+
+                <div class="panels-container">
+                    <div class="educational-panel">
+                        <h3>CSP Algorithm Progress</h3>
+                        <div id="algo-status" class="status-box">Waiting to start...</div>
+                        <div class="csp-info">
+                            <strong>Problem:</strong> Assign a color to each room such that no two adjacent rooms share
+                            the same color. <br />
+                            <strong>Variables (V):</strong> Rooms | <strong>Domain (D):</strong> Colors |
+                            <strong>Constraints (C):</strong> Adjacency
+                        </div>
+                    </div>
+                    <div class="history-panel">
+                        <h3>Step History</h3>
+                        <div id="history-log" class="history-log">
+                            <!-- Logs will be appended here -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
